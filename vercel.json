@@ -3,11 +3,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/nobe-parc",
-      "permanent": false
-    },
-    {
       "source": "/nobe-parc-residences",
       "destination": "/nobe-parc",
       "permanent": true
