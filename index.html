@@ -91,7 +91,6 @@ section{padding:clamp(80px,11vw,140px) clamp(20px,5vw,72px);position:relative}
 @keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 .wall::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ink) 0%,rgba(20,17,15,.35) 30%,rgba(20,17,15,.1) 60%,rgba(20,17,15,.35)),linear-gradient(0deg,var(--ink) 0%,rgba(20,17,15,0) 35%),linear-gradient(180deg,rgba(20,17,15,.7) 0%,rgba(20,17,15,0) 25%)}
-.wall .me{position:absolute;z-index:2;bottom:0;left:50%;transform:translateX(-46%);height:86%;width:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
 .wall .tag{position:absolute;z-index:3;right:clamp(16px,3vw,40px);bottom:clamp(30px,8vh,90px);background:rgba(247,242,234,.95);color:var(--ink);border-radius:16px;padding:14px 18px;max-width:240px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
 .wall .tag b{font-family:var(--serif);font-size:20px;font-weight:600;display:block}
 .wall .tag span{font-size:12px;color:#5c534b}
@@ -99,7 +98,6 @@ section{padding:clamp(80px,11vw,140px) clamp(20px,5vw,72px);position:relative}
 @media (max-width:900px){
  .hero{grid-template-columns:1fr;grid-template-rows:auto}
  .wall{position:absolute;inset:0}
- .wall .me{height:44%;top:76px;bottom:auto;left:auto;right:-14%;transform:none;opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);mask-image:linear-gradient(180deg,#000 55%,transparent 98%)}
  .wall::before{background:linear-gradient(0deg,var(--ink) 45%,rgba(20,17,15,.6) 70%,rgba(20,17,15,.5) 100%)}
  .wall .tag{display:none}
  .stats{grid-template-columns:repeat(2,auto)}
@@ -176,9 +174,9 @@ section{padding:clamp(80px,11vw,140px) clamp(20px,5vw,72px);position:relative}
 
 /* about */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,100px);align-items:center}
-.portrait{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:radial-gradient(120% 80% at 50% 20%,#3a302a,#14110f)}
-.portrait::before{content:"";position:absolute;inset:0;background:url(img/logo-white.png) center 28%/66% no-repeat;opacity:.07}
-.portrait .me{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92%;width:auto}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#14110f url(img/about-bg.webp) 46% center/cover no-repeat}
+.portrait::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,17,15,.75) 0%,rgba(20,17,15,.15) 45%,rgba(20,17,15,0) 70%)}
+.portrait .me{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:90%;width:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
 .portrait .lic{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(247,242,234,.95);border-radius:14px;padding:12px 16px;font-size:12.5px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .portrait .lic b{font-family:var(--serif);font-size:19px}
 .portrait .lic img{width:40px}
@@ -336,7 +334,6 @@ footer img{width:40px;opacity:.8}
   </div>
   <div class="wall" aria-hidden="true">
     <div class="cols" id="cols"></div>
-    <img class="me" src="img/david.webp" alt="">
     <div class="tag"><b>David Melul</b><span data-t="h5">Ingeniero civil · eXp Realty Florida · Lic. 3380770</span></div>
   </div>
 </section>
