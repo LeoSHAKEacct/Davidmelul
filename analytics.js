@@ -1,7 +1,7 @@
 /* Google Analytics 4 for davidmelul.com.
    Set GA_ID to a G- Measurement ID or a GTM- Google tag ID; empty = off. */
 (function(){
-  var GA_ID = "GTM-WT4FWVL9"; // Google tag from the "David Melul" Analytics account
+  var GA_ID = "G-0PJEFDRGCR"; // "David Melul Web" property (account David Melul)
   if(!GA_ID || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
   var gtm=/^GTM-/.test(GA_ID);
   var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/"+(gtm?"gtm.js":"gtag/js")+"?id="+GA_ID;document.head.appendChild(s);
