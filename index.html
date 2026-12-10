@@ -288,6 +288,7 @@ footer img{width:40px;opacity:.8}
 .fab svg{width:28px;height:28px;fill:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.steps li{opacity:1;transform:none}}
 </style>
+<script src="analytics.js" defer></script>
 </head>
 <body>
 
@@ -658,6 +659,7 @@ function closeModal(){modal.classList.remove("open");document.body.style.overflo
 modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
 addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 function openProject(p){
+  window.dmTrack&&dmTrack("project_view",{project:p[0]});
   var l=L(),msg=l.waProj.replace("{p}",p[0]).replace("{r}",REG[p[2]].s),tour=p[1]==="nobe-parc-residences";
   openModal('<div class="mi"><img src="img/projects/'+p[1]+'.webp" alt=""></div><div class="mt"><div class="eyebrow">'+regionName(p[2])+'</div><h3>'+esc(p[0])+'</h3><p style="font-size:14px;color:#7a7067">'+l.pm1+'</p><ul>'+l.pm.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="acts">'+
    (tour?'<a class="btn ink" href="nobe-parc/">'+l.pmTour+'</a>':'')+
