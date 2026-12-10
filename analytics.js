@@ -1,13 +1,15 @@
 /* Google Analytics 4 for davidmelul.com.
-   Paste the Measurement ID (G-XXXXXXXXXX) below; until then nothing loads. */
+   Set GA_ID to a G- Measurement ID or a GTM- Google tag ID; empty = off. */
 (function(){
-  var GA_ID = "";
+  var GA_ID = "GTM-WT4FWVL9"; // Google tag from the "David Melul" Analytics account
   if(!GA_ID || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
-  var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+  var gtm=/^GTM-/.test(GA_ID);
+  var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/"+(gtm?"gtm.js":"gtag/js")+"?id="+GA_ID;document.head.appendChild(s);
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){dataLayer.push(arguments)};
   gtag("js",new Date());
-  gtag("config",GA_ID,{page_title:document.title,site_language:localStorage.getItem("dm-lang")||"es"});
+  if(!gtm) gtag("config",GA_ID,{page_title:document.title});
+  gtag("set","user_properties",{site_language:localStorage.getItem("dm-lang")||"es"});
   function ev(name,params){gtag("event",name,params||{})}
   window.dmTrack=ev;
   // Which section a click came from
